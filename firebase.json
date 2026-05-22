@@ -1,0 +1,16 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "hmbtrack",
+    "ignore": ["firebase-config.example.js", "FIREBASE_SETUP.md", "COLE_ISSO_NO_FIREBASE.md"],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc(uid) {
+      return get(/databases/$(database)/documents/users/$(uid));
+    }
+
+    function isAdmin() {
+      return signedIn() && userDoc(request.auth.uid).data.role == 'admin';
+    }
+
+    function isDriver() {
+      return signedIn() && userDoc(request.auth.uid).data.role == 'driver';
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.role in ['driver', 'admin'];
+      allow update: if signedIn() && (
+        isAdmin()
+        || (request.auth.uid == userId
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['lat', 'lng', 'online', 'lastSeen', 'deliveriesToday', 'totalDeliveries', 'vehicle', 'name', 'email']))
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /deliveries/{deliveryId} {
+      allow read: if signedIn() && (
+        isAdmin()
+        || (isDriver() && resource.data.driverUid == request.auth.uid)
+      );
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

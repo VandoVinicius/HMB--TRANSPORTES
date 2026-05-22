@@ -1,0 +1,29 @@
+HMB Track — como usar
+=======================
+
+APP (PWA) — pasta principal
+---------------------------
+  hmbtrack\
+    index.html          <- abra no navegador ou instale como app
+    manifest.json
+    sw.js
+    icon-144.png        <- ícone do app (tela inicial / PWA)
+    icon-192.png
+    icon-512.png
+    firebase-config.js  <- credenciais Firebase (já configurado)
+    firebase-init.js
+    TESTAR.bat          <- duplo clique: sobe servidor local e abre o app
+
+Windows (instalador .msix)
+--------------------------
+  windows\install.ps1
+  windows\readme.html
+
+Firebase
+--------
+  FIREBASE_SETUP.md
+  firestore.rules / firestore.indexes.json
+
+Android (Firebase)
+------------------
+  android\google-services.json  (se existir)
